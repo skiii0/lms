@@ -1,0 +1,64 @@
+<%- include("partials/header") %>
+
+<div class="container">
+
+  <% if (user.role === "teacher") { %>
+    <div class="top-actions">
+      <a href="/courses/new" class="btn neon-btn">
+        + Create Course
+      </a>
+    </div>
+  <% } %>
+
+  <h1 class="welcome">
+    Welcome <span><%= user.role %></span>
+  </h1>
+
+  <h2 class="section-title">Courses</h2>
+
+</div>
+
+<div class="course-grid">
+
+  <% if (courses.length === 0) { %>
+    <p style="opacity:0.7;">No courses available yet.</p>
+  <% } %>
+
+  <% courses.forEach(course => { %>
+    <div class="course-card">
+
+      <h3><%= course.title %></h3>
+        <p><%= course.description || "No description" %></p>
+
+        <% if (user.role === "teacher") { %>
+
+          <span class="badge">Your Course</span>
+
+        <p style="margin-top:0.5rem; opacity:0.85;">
+          👥 Enrolled: <strong><%= course.students.length %></strong>
+        </p>
+
+      <% } else { %>
+
+        <% const enrolled =
+          course.students &&
+          course.students.some(s => s._id.toString() === user.id); %>
+
+        <% if (enrolled) { %>
+          <span class="badge">Enrolled</span>
+        <% } else { %>
+          <form action="/courses/<%= course._id %>/enroll" method="POST">
+            <button class="btn neon-btn">Enroll</button>
+          </form>
+        <% } %>
+
+      <% } %>
+
+
+    </div>
+  <% }) %>
+
+</div>
+
+
+<%- include("partials/footer") %>

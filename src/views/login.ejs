@@ -1,0 +1,30 @@
+<%- include("partials/header") %>
+
+<h2 class="page-title">Login</h2>
+
+<!-- 🔴 ERROR MESSAGE -->
+<% if (typeof error !== "undefined" && error.length > 0) { %>
+  <div class="flash flash-error">
+    <%= error[0] %>
+  </div>
+<% } %>
+
+<!-- 🟢 SUCCESS MESSAGE -->
+<% if (typeof success !== "undefined" && success.length > 0) { %>
+  <div class="flash flash-success">
+    <%= success[0] %>
+  </div>
+<% } %>
+
+<form action="/auth/login" method="POST">
+  <input name="email" placeholder="Email" required />
+  <input name="password" placeholder="Password" type="password" required />
+  <button type="submit">Login</button>
+</form>
+
+<p style="text-align:center; margin-top:1rem;">
+  Don’t have an account?
+  <a href="/register">Register</a>
+</p>
+
+<%- include("partials/footer") %>

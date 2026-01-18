@@ -1,0 +1,54 @@
+<%- include("partials/header") %>
+
+<h2 class="page-title">Register</h2>
+
+<!-- 🔴 ERROR MESSAGE -->
+<% if (error && error.length > 0) { %>
+  <div class="flash flash-error">
+    <%= error[0] %>
+  </div>
+<% } %>
+
+<!-- 🟢 SUCCESS MESSAGE -->
+<% if (success && success.length > 0) { %>
+  <div class="flash flash-success">
+    <%= success[0] %>
+  </div>
+<% } %>
+
+<form action="/auth/register" method="POST">
+  <input
+    type="text"
+    name="name"
+    placeholder="Name"
+    required
+  />
+
+  <input
+    type="email"
+    name="email"
+    placeholder="Email"
+    required
+  />
+
+  <input
+    type="password"
+    name="password"
+    placeholder="Password"
+    required
+  />
+
+  <select name="role">
+    <option value="student">Student</option>
+    <option value="teacher">Teacher</option>
+  </select>
+
+  <button type="submit">Register</button>
+</form>
+
+<p style="text-align:center; margin-top:1rem;">
+  Already have an account?
+  <a href="/">Login</a>
+</p>
+
+<%- include("partials/footer") %>
